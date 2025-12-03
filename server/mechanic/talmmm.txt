@@ -1,0 +1,102 @@
+controller functions 
+
+
+const getAllTasks= async (req,res) => {
+  try {
+    const mechanicId = req.user?.id;
+    if (!mechanicClerkId) {
+      return res.status(401).json({
+        success: false,
+        message: "Unauthorized",
+      });
+    }
+    const tasks=await reservationModel.find({mechanicId : mechanicId})
+    if(!tasks || tasks.length === 0 ) {
+      res.status(200).json({success: true,message :"you have no tasks for now !"})
+    }
+    res.status(200).json({success: true,tasks})
+    
+  } catch (error) {
+    console.log(error)
+    res.status(500).json({success : false ,message :"we could not bring all the tasks"})
+  }
+}
+const changestatusToCompleted=async (req,res) => {
+  try {
+    const mechanicId = req.user?.id;
+    const {reservationId} = req.body;
+    const reservation =await reservationModel.findOneAndUpdate({
+        _id: reservationId,
+        mechanicId: mechanicId, 
+      },
+      {
+        $set: { status: "completed", updatedAt: new Date() },
+      },
+      {
+        new: true, 
+      }
+    );
+    if (!reservation) {
+    return res
+    .status(403)
+    .json({ success: false, message: "you do not have the right permission" });
+}
+    if(reservation){
+      res.status(200).json({success : true,reservation})
+    }
+  } catch (error) {
+    console.error("we could not change the status",error)
+    res.status(500).json({success:false,message:"we could not change the status "})
+  }
+}
+const getDescription = async (req, res) => {
+  try {
+    const { reservationId } = req.params; 
+
+    if (!reservationId) {
+      return res.status(400).json({
+        success: false,
+        message: "reservationId is required",
+      });
+    }
+
+    const reservation = await reservationModel
+      .findOne({ _id: reservationId })
+      .select("description"); 
+
+    if (!reservation) {
+      return res.status(404).json({
+        success: false,
+        message: "Reservation not found",
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      description: reservation.description,
+    });
+  } catch (error) {
+    console.error("We could not get the description", error);
+    return res.status(500).json({
+      success: false,
+      message: "We could not get the description",
+    });
+  }
+};
+
+
+mechanicRoute.js
+
+
+import express from 'express';
+import { changestatusToCompleted, getAllTasks,getDescription } from '../controllers/mechanicController';
+const mechanicRouter = express.Router();
+mechanicRouter.get("/tasks", getAllTasks);
+mechanicRouter.patch("/changeStatus",changestatusToCompleted);
+mechanicRouter.get("/description/:reservationId", getDescription);
+export default mechanicRouter;
+
+
+
+Server js 
+app.use("/api/mechanic",mechanicRouter)
