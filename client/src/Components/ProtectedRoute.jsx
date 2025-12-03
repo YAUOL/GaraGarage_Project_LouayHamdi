@@ -24,8 +24,7 @@ export const ProtectedRoute = ({ children, requiredRole }) => {
 
           try {
             const response = await fetch(
-              `${
-                import.meta.env.VITE_API_URL || "http://localhost:4000"
+              `${import.meta.env.VITE_BACKEND_URL || "http://localhost:4000"
               }/api/user/set-garage-owner`,
               {
                 method: "POST",

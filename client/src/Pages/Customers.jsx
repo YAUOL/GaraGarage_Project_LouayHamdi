@@ -15,7 +15,8 @@ const Customers = () => {
       const token = await getToken();
 
       const res = await axios.get(
-        "http://localhost:4000/api/garage-owner/clients",
+        `${import.meta.env.VITE_BACKEND_URL || "http://localhost:4000"
+        }/api/garage-owner/clients`,
         {
           headers: { Authorization: `Bearer ${token}` },
         }

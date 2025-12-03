@@ -144,7 +144,7 @@ const useMyGarages = () => {
       console.error("Error creating service:", error);
       toast.error(
         "Failed to create service: " +
-          (error.response?.data?.message || error.message)
+        (error.response?.data?.message || error.message)
       );
     }
   };
@@ -306,7 +306,7 @@ const useMyGarages = () => {
       console.error("Error creating garage:", error);
       toast.error(
         "Failed to create garage: " +
-          (error.response?.data?.message || error.message)
+        (error.response?.data?.message || error.message)
       );
     } finally {
       setIsSubmitting(false);
@@ -395,7 +395,7 @@ const useMyGarages = () => {
       console.error("Error updating garage:", error);
       toast.error(
         "Failed to update garage: " +
-          (error.response?.data?.message || error.message)
+        (error.response?.data?.message || error.message)
       );
     } finally {
       setIsSubmitting(false);
@@ -436,7 +436,7 @@ const useMyGarages = () => {
       console.error("Error deleting garage:", error);
       toast.error(
         "Failed to delete garage: " +
-          (error.response?.data?.message || error.message)
+        (error.response?.data?.message || error.message)
       );
     }
   };
