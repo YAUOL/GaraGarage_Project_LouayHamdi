@@ -114,9 +114,8 @@ const getAllReservations = async (req, res) => {
 
           return {
             ...r,
-            customerName: `${user.firstName || ""} ${
-              user.lastName || ""
-            }`.trim(),
+            customerName: `${user.firstName || ""} ${user.lastName || ""
+              }`.trim(),
             customerEmail: user.emailAddresses?.[0]?.emailAddress || "",
           };
         } catch (err) {
@@ -432,7 +431,7 @@ const updateReservation = async (req, res) => {
         });
       }
 
-      if ((status || newStatus) !== "completed") {
+      if (newStatus !== "completed") {
         return res.status(400).json({
           success: false,
           message: "Total price can only be set when status is completed",
