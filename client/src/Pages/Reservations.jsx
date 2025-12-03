@@ -103,13 +103,20 @@ const Reservations = () => {
     }
 
     try {
+      const updateData = {
+        reservationId: selected._id,
+        mechanicId: editMechanic || null,
+        status: editStatus,
+      };
+
+      // Only include totalPrice if status is Completed and price is provided
+      if (editStatus === "Completed" && editPrice) {
+        updateData.totalPrice = parseFloat(editPrice);
+      }
+
       const res = await axios.put(
         `${backendUrl}/api/garage-owner/reservations/update`,
-        {
-          reservationId: selected._id,
-          mechanicId: editMechanic || null,
-          status: editStatus,
-        },
+        updateData,
         { headers: { Authorization: `Bearer ${token}` } }
       );
 
@@ -149,6 +156,7 @@ const Reservations = () => {
     setSelected(reservation);
     setEditMechanic(reservation.mechanicId?._id || "");
     setEditStatus(reservation.status || "Waiting");
+    setEditPrice(reservation.totalPrice?.toString() || "");
     setModalOpen(true);
     setPage(1);
   };
