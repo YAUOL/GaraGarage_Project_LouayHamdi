@@ -6,6 +6,18 @@ import DescriptionModal from "../Components/DescriptionModal";
 
 const MechanicTasks = () => {
   const [searchTerm, setSearchTerm] = useState("");
+  const [page, setPage] = useState(1);
+  const itemsPerPage = 10;
+  const [tasks, setTasks] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [showDescriptionModal, setShowDescriptionModal] = useState(false);
+  const [descriptionText, setDescriptionText] = useState("");
+  const backendUrl = import.meta.env.VITE_BACKEND_URL || "http://localhost:4000";
+
+  useEffect(() => {
+    fetchTasks();
+  }, []);
+
   const fetchTasks = async () => {
     try {
       const mechanicId = localStorage.getItem("mechanicId");
