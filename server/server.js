@@ -45,7 +45,7 @@ app.use(express.urlencoded({ extended: true }));
 app.use(
   express.json({
     verify: (req, res, buf) => {
-      if (req.originalUrl === "/webhook") {
+      if (req.originalUrl.startsWith("/webhook")) {
         req.rawBody = buf; // Stripe Webhook requires RAW body
       }
     },
@@ -77,10 +77,19 @@ app.use("/api/mechanic", mechanicRouter);
 app.use("/api/notifications", notificationRoute);
 
 // ====== STRIPE WEBHOOK (RAW BODY) ======
-app.post("/webhook", express.raw({ type: "application/json" }), (req, res) => {
+app.post("/webhook", (req, res) => {
   const sig = req.headers["stripe-signature"];
 
+  console.log("Webhook received");
+  console.log("Signature:", sig ? "Present" : "Missing");
+  console.log("RawBody size:", req.rawBody ? req.rawBody.length : "Missing");
+  console.log("Secret:", process.env.STRIPE_WEBHOOK_SECRET ? "Present" : "Missing");
+
   try {
+    if (!req.rawBody) {
+      throw new Error("Raw body is missing. Ensure express.json verify hook is working.");
+    }
+
     const event = stripe.webhooks.constructEvent(
       req.rawBody,
       sig,
@@ -103,6 +112,7 @@ app.post("/webhook", express.raw({ type: "application/json" }), (req, res) => {
 
     res.json({ received: true });
   } catch (err) {
+    console.error("Webhook Error:", err.message);
     res.status(400).send(`Webhook Error: ${err.message}`);
   }
 });
