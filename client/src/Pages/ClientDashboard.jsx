@@ -421,6 +421,7 @@ const ClientDashboard = () => {
                       <button
                         onClick={() => handleCancelReservation(reservation._id)}
                         disabled={
+                          reservation.status?.toLowerCase() === "completed" ||
                           reservation.status === "Completed" ||
                           reservation.status === "Declined"
                         }
