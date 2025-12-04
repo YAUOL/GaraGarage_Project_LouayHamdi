@@ -3,6 +3,7 @@ import {
   createReservation,
   getReservationById,
   cancelReservation,
+  verifyPayment,
 } from "../controllers/reservationController.js";
 import { authenticateUser } from "../middleware/auth.js";
 import Reservation from "../models/reservation.js";
@@ -24,6 +25,9 @@ reservationRouter.get("/reservations", authenticateUser, getReservationById);
 
 // Cancel reservation
 reservationRouter.delete("/cancel", authenticateUser, cancelReservation);
+
+// Verify Payment (Secure alternative to Webhook)
+reservationRouter.post("/verify-payment", verifyPayment);
 
 // Stripe checkout
 reservationRouter.post("/:id/checkout", authenticateUser2, async (req, res) => {

@@ -8,6 +8,21 @@ export default function Success() {
   useEffect(() => {
     const id = new URLSearchParams(window.location.search).get("session_id");
     setSessionId(id);
+
+    if (id) {
+      // Call backend to verify payment securely
+      import("axios").then((axios) => {
+        axios.default.post(`${import.meta.env.VITE_BACKEND_URL}/api/Reservation/verify-payment`, { sessionId: id })
+          .then((res) => {
+            if (res.data.success) {
+              console.log("Payment verified successfully");
+            }
+          })
+          .catch((err) => {
+            console.error("Payment verification failed:", err);
+          });
+      });
+    }
   }, []);
 
   return (

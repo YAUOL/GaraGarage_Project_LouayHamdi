@@ -236,4 +236,39 @@ const cancelReservation = async (req, res) => {
 
 
 
-export { createReservation, getReservationById, cancelReservation };
+import Stripe from "stripe";
+const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
+
+// ======================= VERIFY PAYMENT =======================
+const verifyPayment = async (req, res) => {
+  try {
+    const { sessionId } = req.body;
+
+    if (!sessionId) {
+      return res.status(400).json({ success: false, message: "Session ID is required" });
+    }
+
+    const session = await stripe.checkout.sessions.retrieve(sessionId);
+
+    if (session.payment_status === "paid") {
+      const reservation = await reservationModel.findOneAndUpdate(
+        { stripeSessionId: sessionId },
+        { paymentStatus: "paid" },
+        { new: true }
+      );
+
+      if (!reservation) {
+        return res.status(404).json({ success: false, message: "Reservation not found" });
+      }
+
+      return res.json({ success: true, message: "Payment verified", reservation });
+    } else {
+      return res.status(400).json({ success: false, message: "Payment not completed" });
+    }
+  } catch (error) {
+    console.error("Error verifying payment:", error);
+    res.status(500).json({ success: false, message: error.message });
+  }
+};
+
+export { createReservation, getReservationById, cancelReservation, verifyPayment };
