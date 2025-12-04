@@ -10,16 +10,16 @@ export default function Success() {
     setSessionId(id);
 
     if (id) {
-      // Call backend to verify payment securely
+      // Call backend to complete payment
       import("axios").then((axios) => {
-        axios.default.post(`${import.meta.env.VITE_BACKEND_URL}/api/Reservation/verify-payment`, { sessionId: id })
+        axios.default.post(`${import.meta.env.VITE_BACKEND_URL}/api/Reservation/complete-payment`, { sessionId: id })
           .then((res) => {
             if (res.data.success) {
-              console.log("Payment verified successfully");
+              console.log("Payment completed successfully");
             }
           })
           .catch((err) => {
-            console.error("Payment verification failed:", err);
+            console.error("Payment completion failed:", err);
           });
       });
     }

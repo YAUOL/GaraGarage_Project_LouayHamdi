@@ -239,8 +239,8 @@ const cancelReservation = async (req, res) => {
 import Stripe from "stripe";
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
 
-// ======================= VERIFY PAYMENT =======================
-const verifyPayment = async (req, res) => {
+// ======================= COMPLETE PAYMENT =======================
+const completePayment = async (req, res) => {
   try {
     const { sessionId } = req.body;
 
@@ -261,14 +261,14 @@ const verifyPayment = async (req, res) => {
         return res.status(404).json({ success: false, message: "Reservation not found" });
       }
 
-      return res.json({ success: true, message: "Payment verified", reservation });
+      return res.json({ success: true, message: "Payment completed successfully", reservation });
     } else {
       return res.status(400).json({ success: false, message: "Payment not completed" });
     }
   } catch (error) {
-    console.error("Error verifying payment:", error);
+    console.error("Error completing payment:", error);
     res.status(500).json({ success: false, message: error.message });
   }
 };
 
-export { createReservation, getReservationById, cancelReservation, verifyPayment };
+export { createReservation, getReservationById, cancelReservation, completePayment };
