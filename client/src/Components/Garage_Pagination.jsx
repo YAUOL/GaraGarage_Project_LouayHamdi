@@ -5,11 +5,13 @@ import Stack from '@mui/material/Stack';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 
-const Garage_Pagination = () => {
+const Garage_Pagination = ({ count = 10, page = 1, onChange }) => {
   return (
     <Stack spacing={2}>
       <Pagination
-        count={10}
+        count={count}
+        page={page}
+        onChange={onChange}
         color="standard"
         renderItem={(item) => (
           <PaginationItem

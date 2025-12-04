@@ -172,7 +172,7 @@ const getAllClients = async (req, res) => {
       });
     }
 
-    // Group reservation count and phone per user
+    // Group reservation count, phone, and total spending per user
     const clientMap = {};
     reservations.forEach((r) => {
       const uid = r.userId.toString();
@@ -180,12 +180,17 @@ const getAllClients = async (req, res) => {
         clientMap[uid] = {
           count: 0,
           phone: r.tel || "", // Get phone from reservation
+          totalSpent: 0,
         };
       }
       clientMap[uid].count++;
       // Update phone if found in latest reservation
       if (r.tel && !clientMap[uid].phone) {
         clientMap[uid].phone = r.tel;
+      }
+      // Add to total spending if reservation is completed and has a price
+      if (r.status?.toLowerCase() === "completed" && r.totalPrice) {
+        clientMap[uid].totalSpent += r.totalPrice;
       }
     });
 
@@ -218,6 +223,7 @@ const getAllClients = async (req, res) => {
             email: user.emailAddresses?.[0]?.emailAddress || "",
             phone: phone || "",
             totalReservations: clientMap[userId].count,
+            totalSpent: clientMap[userId].totalSpent || 0,
           };
         } catch (error) {
           console.log("Failed fetching clerk user:", error);
@@ -227,6 +233,7 @@ const getAllClients = async (req, res) => {
             email: "",
             phone: clientMap[userId].phone || "",
             totalReservations: clientMap[userId].count,
+            totalSpent: clientMap[userId].totalSpent || 0,
           };
         }
       })

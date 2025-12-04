@@ -201,6 +201,13 @@ const Reservations = () => {
     default: "bg-gray-100 text-gray-700",
   };
 
+  const paymentStatusStyles = {
+    paid: "bg-green-100 text-green-800",
+    pending: "bg-yellow-100 text-yellow-800",
+    unpaid: "bg-red-100 text-red-800",
+    default: "bg-gray-100 text-gray-700",
+  };
+
   const renderStatusChip = (status) => {
     const key = status?.toLowerCase() || "default";
     return (
@@ -209,6 +216,18 @@ const Reservations = () => {
           }`}
       >
         {status || "Unknown"}
+      </span>
+    );
+  };
+
+  const renderPaymentStatusChip = (paymentStatus) => {
+    const key = paymentStatus?.toLowerCase() || "unpaid";
+    return (
+      <span
+        className={`px-2 py-1 rounded-full text-xs font-semibold ${paymentStatusStyles[key] || paymentStatusStyles.default
+          }`}
+      >
+        {paymentStatus || "Unpaid"}
       </span>
     );
   };
@@ -255,6 +274,7 @@ const Reservations = () => {
                 <th className="p-2">Date</th>
                 <th className="p-2">Mechanic</th>
                 <th className="p-2">Status</th>
+                <th className="p-2">Payment Status</th>
                 <th className="p-2">Description</th>
                 <th className="p-2">Total Price</th>
                 <th className="p-2">Actions</th>
@@ -283,6 +303,8 @@ const Reservations = () => {
                   <td className="p-2">{r.mechanicId?.name || "Unassigned"}</td>
 
                   <td className="p-2">{renderStatusChip(r.status)}</td>
+
+                  <td className="p-2">{renderPaymentStatusChip(r.paymentStatus)}</td>
 
                   <td className="p-2 max-w-xs">
                     {r.description ? (

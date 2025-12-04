@@ -13,7 +13,7 @@ const GarageCard = ({ img, title, fn1, id, distance }) => {
 
   return (
     <div className="bg-[#1B252F] rounded my-5 py-5 px-5  flex  flex-col gap-5">
-      <img src={img} className="none w-[100%] rounded" alt="" />
+      <img src={img} className="none w-[100%] h-[200px] rounded object-cover" alt="" />
       <div className="flex flex-row w-[100%]">
         <Link to={`/garage/${id}`} className="w-[100%]">
           <div className="w-[70%]">

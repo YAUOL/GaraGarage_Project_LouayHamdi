@@ -20,6 +20,8 @@ const ServiceDetails = () => {
   const { open, handleOpen, handleClose } = useContext(GarageContext);
   const { user } = useUser();
   const [userLocation, setUserLocation] = useState(null);
+  const [currentPage, setCurrentPage] = useState(1);
+  const garagesPerPage = 6;
 
   const fetchServiceData = () => {
     if (!services || services.length === 0) return;
@@ -205,6 +207,18 @@ const ServiceDetails = () => {
     };
   }, [user]);
 
+  // Calculate pagination
+  const totalPages = Math.ceil(garages.length / garagesPerPage);
+  const startIndex = (currentPage - 1) * garagesPerPage;
+  const endIndex = startIndex + garagesPerPage;
+  const paginatedGarages = garages.slice(startIndex, endIndex);
+
+  const handlePageChange = (event, value) => {
+    setCurrentPage(value);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+
   return (
     <div className="h-auto">
       <div className="bg-[#1A1A1A]  border-b-[25px] border-b-[#FFDE01]  text-white  w-[100%] py-50 ">
@@ -230,7 +244,7 @@ const ServiceDetails = () => {
             </h1>
             <hr />
             <ul className="w-[100%] grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 mt-5 relative">
-              {garages.map((item, index) => (
+              {paginatedGarages.map((item, index) => (
                 <li key={index}>
                   <GarageCard
                     title={item.name}
@@ -246,9 +260,15 @@ const ServiceDetails = () => {
                 </li>
               ))}
             </ul>
-            <div className="flex justify-center mt-5">
-              <Garage_Pagination />
-            </div>
+            {totalPages > 1 && (
+              <div className="flex justify-center mt-5">
+                <Garage_Pagination
+                  count={totalPages}
+                  page={currentPage}
+                  onChange={handlePageChange}
+                />
+              </div>
+            )}
           </div>
         </div>
       </div>

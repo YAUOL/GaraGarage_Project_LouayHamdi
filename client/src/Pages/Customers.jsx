@@ -88,6 +88,9 @@ const Customers = () => {
               <th className="p-1 md:p-2 text-xs sm:text-sm md:text-base">
                 Reservations
               </th>
+              <th className="p-1 md:p-2 text-xs sm:text-sm md:text-base">
+                Total Spent
+              </th>
             </tr>
           </thead>
           <tbody>
@@ -112,11 +115,14 @@ const Customers = () => {
                   <td className="p-1 md:p-5 text-xs sm:text-sm md:text-base font-semibold text-gray-700">
                     {customer.totalReservations}
                   </td>
+                  <td className="p-1 md:p-5 text-xs sm:text-sm md:text-base font-semibold text-green-600">
+                    ${customer.totalSpent?.toFixed(2) || "0.00"}
+                  </td>
                 </tr>
               ))
             ) : (
               <tr>
-                <td className="p-4 text-center text-gray-500" colSpan={5}>
+                <td className="p-4 text-center text-gray-500" colSpan={6}>
                   No customers found.
                 </td>
               </tr>
