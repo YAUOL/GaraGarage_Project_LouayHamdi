@@ -1,3 +1,11 @@
+import express from "express";
+import {
+  createReservation,
+  getReservationById,
+  cancelReservation,
+} from "../controllers/reservationController.js";
+import { authenticateUser } from "../middleware/auth.js";
+import Reservation from "../models/reservation.js";
 import Stripe from "stripe";
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
 import { authenticateUser2 } from "../middleware/auth2.js";
@@ -16,9 +24,6 @@ reservationRouter.get("/reservations", authenticateUser, getReservationById);
 
 // Cancel reservation
 reservationRouter.delete("/cancel", authenticateUser, cancelReservation);
-
-// Complete Payment (Triggered from Success Page)
-reservationRouter.post("/complete-payment", completePayment);
 
 // Stripe checkout
 reservationRouter.post("/:id/checkout", authenticateUser2, async (req, res) => {

@@ -8,21 +8,6 @@ export default function Success() {
   useEffect(() => {
     const id = new URLSearchParams(window.location.search).get("session_id");
     setSessionId(id);
-
-    if (id) {
-      // Call backend to complete payment
-      import("axios").then((axios) => {
-        axios.default.post(`${import.meta.env.VITE_BACKEND_URL}/api/Reservation/complete-payment`, { sessionId: id })
-          .then((res) => {
-            if (res.data.success) {
-              console.log("Payment completed successfully");
-            }
-          })
-          .catch((err) => {
-            console.error("Payment completion failed:", err);
-          });
-      });
-    }
   }, []);
 
   return (
